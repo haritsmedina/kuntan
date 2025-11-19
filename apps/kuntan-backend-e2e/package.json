@@ -1,0 +1,26 @@
+{
+  "name": "@finance-platform/kuntan-backend-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@finance-platform/kuntan-backend"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/kuntan-backend-e2e/jest.config.cts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@finance-platform/kuntan-backend:build",
+          "@finance-platform/kuntan-backend:serve"
+        ]
+      }
+    }
+  }
+}
